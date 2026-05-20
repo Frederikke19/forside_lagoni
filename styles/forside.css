@@ -1,0 +1,330 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #f2ede4;
+  --cream-dark: #e8e0d0;
+  --red: #c0392b;
+  --red-light: #e05a4a;
+  --text: #2a2218;
+  --muted: #8a7a68;
+}
+
+body {
+  background: var(--cream);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.checker-header {
+  /*background-image: url("../billeder/menukort.jpeg");*/
+  background-color: var(--cream);
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+  padding: 60px 20px 50px;
+  text-align: center;
+  position: relative;
+}
+
+.checker-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../billeder/entre.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.logo {
+  color: transparent;
+  animation: fadeDown 0.9s ease both;
+  width: 70%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  text-align: center;
+  padding-top: 2%;
+  padding-bottom: 10%;
+}
+
+/* ── MAIN CONTENT AREA ── */
+.main {
+  padding: 60px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── LAYOUT: nav + photo grid ── */
+.content-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+nav {
+  border: 1.5px solid var(--red);
+  padding: 20px 18px;
+  align-self: start;
+  animation: fadeIn 1s 0.3s ease both;
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav ul li {
+  padding: 5px 0;
+}
+
+nav ul li a {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: capitalize;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+nav ul li a:hover {
+  color: var(--red);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 10px;
+  animation: fadeIn 1s 0.5s ease both;
+}
+
+/*.photo-grid .cell {
+  background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 12px 12px;
+  border-radius: 6px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+}*/
+
+.cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── TAGLINE ── */
+.tagline {
+  margin: 50px auto 0;
+  max-width: 700px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 1s 0.7s ease both;
+}
+
+/* ── LOWER SECTION ── */
+.lower {
+  background: var(--cream);
+  padding: 60px 40px 100px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.lower-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.lower-image {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.lower-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.lower-text {
+  font-size: 14px;
+  line-height: 1.85;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-align: right;
+}
+
+.watermark {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: clamp(200px, 25vw, 600px);
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.watermark.visible {
+  opacity: 0.5;
+}
+
+.watermark svg {
+  width: 100%;
+  height: auto;
+}
+
+/* ── WELCOME HEADING (mobile only) ── */
+.welcome-heading {
+  display: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 7vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  line-height: 1.15;
+  order: 1;
+}
+
+/* ── RESPONSIVE: tablet / mobile ── */
+@media (max-width: 700px) {
+  .main {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 24px 60px;
+  }
+
+  .welcome-heading {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .tagline {
+    order: 3;
+    max-width: 100%;
+    margin: 4rem 2rem 2rem;
+  }
+
+  /*tror der skal noget med burgermenu ind i disse to????*/
+  .content-row {
+    order: 2;
+    display: block;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .content-row nav ul {
+    display: flex;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    animation: fadeIn 1s 0.5s ease both;
+    width: 50%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .photo-grid .cell:nth-child(n + 5) {
+    display: none;
+  }
+
+  .lower-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .lower-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    grid-row: 1/3;
+    grid-column: 1/3;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  .lower-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+
+  .lower-text {
+    z-index: 2;
+    font-size: 14px;
+    line-height: 1.85;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-align: right;
+    grid-row: 1/4;
+    grid-column: 2/4;
+    /*backdrop-filter: blur(1px);*/
+    color: var(--text);
+    text-shadow:
+      -1px -1px 0 #f2ede4,
+      1px -1px 0 #f2ede4,
+      -1px 1px 0 #f2ede4,
+      1px 1px 0 #f2ede4;
+  }
+
+  .watermark {
+    width: clamp(125px, 25vw, 600px);
+  }
+}
